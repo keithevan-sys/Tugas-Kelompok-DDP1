@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Expenses Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">▣</div><strong>Smart<br>Expenses<br>Tracker</strong></div>
+    <nav><button class="nav active" data-view="dashboard"><span>⌂</span>Dashboard</button><button class="nav" data-view="history"><span>◷</span>Riwayat</button><button class="nav" data-view="categories"><span>▦</span>Kategori</button><button class="nav" data-view="settings"><span>⚙</span>Pengaturan</button></nav>
+    <div class="sidebar-tip"><div class="pig">🐷</div><b>Kelola uangmu,<br>wujudkan rencana<br>lebih dekat!</b><small>Terhubung langsung dengan bot Telegram</small></div>
+    <div class="connection"><i></i> Database SQLite terhubung</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><h1>Hai, Latihif! <span>👋</span></h1><p>Semangat mengatur keuangan hari ini!</p></div><label class="month-select">▣ <input type="month" id="monthPicker"></label></header>
+    <div id="notice" class="notice hidden"></div>
+    <section class="stats">
+      <article class="stat purple"><div class="stat-icon">▣</div><div><span>Total Budget</span><strong id="budgetValue">Rp0</strong><small id="budgetCaption">Budget bulanan</small></div><button class="edit-budget" id="editBudget" title="Atur budget">✎</button></article>
+      <article class="stat green"><div class="stat-icon">↘</div><div><span>Total Pengeluaran</span><strong id="expenseValue">Rp0</strong><small id="incomeCaption">Pemasukan: Rp0</small></div></article>
+      <article class="stat yellow"><div class="stat-icon">▣</div><div class="budget-stat"><span>Sisa Budget</span><strong id="remainingValue">—</strong><div class="progress"><i id="budgetProgress"></i></div><small id="budgetPercent">Atur budget untuk melihat progres</small></div></article>
+    </section>
+    <section class="content-grid">
+      <article class="panel spending"><div class="panel-head"><h2>▥ &nbsp;Ringkasan Pengeluaran</h2><span class="pill" id="monthLabel">Bulan ini</span></div><div class="donut-layout"><div class="donut-wrap"><canvas id="categoryChart"></canvas><div class="donut-center"><b id="donutTotal">Rp0</b><small>Total<br>Pengeluaran</small></div></div><div id="categoryLegend" class="legend"></div></div></article>
+      <article class="panel quick"><div class="panel-head"><h2>ϟ &nbsp;Quick Actions</h2></div><div class="quick-grid"><button class="quick-btn lavender" id="addExpense"><b>＋</b><span>Tambah<br>Transaksi</span></button><button class="quick-btn lavender" id="showHistory"><b>▥</b><span>Lihat<br>Laporan</span></button><button class="quick-btn peach" id="editBudget2"><b>◎</b><span>Atur<br>Budget</span></button><button class="quick-btn lavender" id="showCategories"><b>◇</b><span>Lihat<br>Kategori</span></button></div></article>
+      <article class="panel recent"><div class="panel-head"><h2>◷ &nbsp;Riwayat Transaksi Terbaru</h2><button class="text-btn" id="seeAll">Lihat Semua →</button></div><div id="recentList" class="transactions"></div></article>
+      <article class="panel goals"><div class="panel-head"><h2>◎ &nbsp;Budget Goals</h2><span>›</span></div><div class="goal-row"><div class="trophy">🏆</div><div class="goal-info"><b>Budget Bulanan</b><small id="goalText">Belum ada budget</small><div class="progress"><i id="goalProgress"></i></div></div><strong id="goalPercent">0%</strong></div></article>
+      <article class="panel trend"><div class="panel-head"><h2>⌁ &nbsp;Tren Pengeluaran</h2><span class="pill">7 Hari Terakhir</span></div><canvas id="trendChart"></canvas></article>
+    </section>
+  </main>
+</div>
+<div class="modal hidden" id="transactionModal"><form class="dialog" id="transactionForm"><button type="button" class="close" data-close>×</button><h2>Tambah Transaksi</h2><p>Transaksi ini akan tersimpan di database yang sama dengan Telegram Bot.</p><label>Deskripsi<input name="description" placeholder="Contoh: Makan siang" required></label><div class="form-row"><label>Nominal (Rp)<input name="amount" type="number" min="1" placeholder="25000" required></label><label>Tipe<select name="type"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></label></div><label>Kategori<select name="category"><option>Food & Beverage</option><option>Transportation</option><option>Education</option><option>Shopping</option><option>Entertainment</option><option>Personal Care</option><option>Health</option><option>Bills</option><option>Others</option></select></label><label>Tanggal<input name="date" type="date" required></label><button class="primary" type="submit">Simpan Transaksi</button></form></div>
+<div class="modal hidden" id="budgetModal"><form class="dialog" id="budgetForm"><button type="button" class="close" data-close>×</button><h2>Atur Budget Bulanan</h2><p>Budget akan tersimpan dan bisa dibaca juga oleh Telegram Bot.</p><label>Nominal budget (Rp)<input name="amount" type="number" min="1" placeholder="3000000" required></label><button class="primary" type="submit">Simpan Budget</button></form></div>
+<script src="/static/app.js"></script>
+</body></html>

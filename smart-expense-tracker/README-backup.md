@@ -87,3 +87,7 @@ pytest -q
 | Exception handling | fallback AI ke parser lokal, error handler |
 | API integration | Telegram Bot API, OpenAI |
 | Algorithms | parser nominal/tanggal, kategorisasi, analisis |
+
+
+## Website Dashboard
+Lihat `README-WEBSITE.md` untuk menjalankan website yang terhubung ke database Telegram Bot.
